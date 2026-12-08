@@ -1,1 +1,5 @@
-# consumo-de-api-publica
+# Parte 4 – Reflexão
+
+O `useEffect` é o local ideal para chamadas de API que precisam acontecer como consequência da montagem do componente ou da alteração de alguma dependência, pois permite executar efeitos colaterais fora do fluxo de renderização do React. Assim, é possível carregar dados iniciais sem bloquear a renderização e controlar quando a requisição deve acontecer. Já as buscas acionadas diretamente pelo usuário devem ser realizadas na função do evento, como o envio do formulário.
+
+O `try/catch` permite tratar erros que acontecem durante a requisição ou ao processar a resposta, evitando que a aplicação falhe sem apresentar uma explicação ao usuário. Como o `fetch` não considera respostas HTTP como 404 ou 500 automaticamente como exceções, a propriedade `response.ok` deve ser verificada. Quando ela é falsa, podemos lançar um erro e tratá-lo no `catch`, exibindo uma mensagem adequada. Dessa forma, a interface consegue diferenciar situações como falha de conexão e recurso não encontrado, oferecendo um retorno claro ao usuário.
